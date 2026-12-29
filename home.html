@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CrimeMatrix</title>
+<link rel="stylesheet" href="style.css">
+<script>try{if(!sessionStorage.getItem('user'))location.replace('index.html')}catch(e){}</script>
+</head>
+<body>
+<header><b>CrimeMatrix</b><nav><a href="home.html">Home</a><a href="index.html">Log out</a></nav></header>
+<main>
+<h1>Integrated criminal justice and records system</h1>
+<section class="panel" id="admin">
+<h2>System Administrator</h2>
+<p>Manage users, roles, permissions, departments, security and backups.</p>
+<form class="grid" onsubmit="alert('Saved (demo only)');return false">
+<label>User name<input></label>
+<label>Role<input></label>
+<label>Department<input></label>
+<label>Permissions<input></label>
+<div class="wide"><button>Save record</button></div>
+</form>
+<p><button onclick="alert('Backup started (demo only)')">Back up data</button></p>
+<div class="scroll"><table><tr><th>User</th><th>Role</th><th>Status</th></tr><tr><td>admin01</td><td>Administrator</td><td>Active</td></tr></table></div>
+</section>
+<section class="panel" id="police">
+<h2>Police Officer</h2>
+<p>Register FIRs, manage investigations, record arrests, upload evidence and submit chargesheets.</p>
+<p><a class="btn" href="fir.html">Register new FIR</a></p>
+<form class="grid" onsubmit="alert('Saved (demo only)');return false">
+<label>FIR number<input></label>
+<label>Arrested person<input></label>
+<label>Arrest date<input type="date"></label>
+<label>Chargesheet number<input></label><label>Upload document<input type="file"></label>
+<div class="wide"><button>Save record</button></div>
+</form>
+<div class="scroll"><table><tr><th>FIR</th><th>Officer</th><th>Status</th></tr><tr><td>FIR/001</td><td>SI Sharma</td><td>Ongoing</td></tr></table></div>
+</section>
+<section class="panel" id="clerk">
+<h2>Court Clerk</h2>
+<p>Register cases, assign case numbers, schedule hearings and maintain court records.</p>
+<form class="grid" onsubmit="alert('Saved (demo only)');return false">
+<label>Case number<input></label>
+<label>Judge<input></label>
+<label>Hearing date<input type="date"></label>
+<label>Case status (Pending, Ongoing, Closed)<input></label>
+<label>Verdict<input></label>
+<label>Bail details<input></label>
+<div class="wide"><button>Save record</button></div>
+</form>
+<div class="scroll"><table><tr><th>Case</th><th>Next hearing</th><th>Status</th></tr><tr><td>CC/101</td><td>12-01-2027</td><td>Pending</td></tr></table></div>
+</section>
+<section class="panel" id="lawyer">
+<h2>Lawyer / Advocate</h2>
+<p>Manage clients, submit legal applications, upload documents and track cases.</p>
+<form class="grid" onsubmit="alert('Saved (demo only)');return false">
+<label>Client name<input></label>
+<label>Case number<input></label>
+<label>Application type<input></label><label>Upload document<input type="file"></label>
+<div class="wide"><button>Save record</button></div>
+</form>
+<div class="scroll"><table><tr><th>Client</th><th>Case</th><th>Application</th></tr><tr><td>Client A</td><td>CC/101</td><td>Bail</td></tr></table></div>
+</section>
+<section class="panel" id="prison">
+<h2>Prison Administrator</h2>
+<p>Register prisoners, allocate prisons, manage sentences, transfers and releases.</p>
+<form class="grid" onsubmit="alert('Saved (demo only)');return false">
+<label>Prisoner name<input></label>
+<label>Prison<input></label>
+<label>Entry date<input type="date"></label>
+<label>Sentence duration<input></label>
+<label>Release date<input type="date"></label>
+<label>Parole details<input></label>
+<label>Transfer to<input></label>
+<div class="wide"><button>Save record</button></div>
+</form>
+<div class="scroll"><table><tr><th>Prisoner</th><th>Prison</th><th>Sentence</th></tr><tr><td>P-001</td><td>Central Jail</td><td>2 years</td></tr></table></div>
+</section>
+<section class="panel" id="records">
+<h2>Criminal Records Officer</h2>
+<p>Maintain criminal profiles, previous arrests, crime history and historical records.</p>
+<form class="grid" onsubmit="alert('Saved (demo only)');return false">
+<label>Name<input></label>
+<label>Identification mark<input></label>
+<label>Previous arrests<input></label>
+<label>Old case reference<input></label>
+<div class="wide"><button>Save record</button></div>
+</form>
+<div class="scroll"><table><tr><th>Profile</th><th>Cases</th><th>Last accessed</th></tr><tr><td>CR-001</td><td>2</td><td>22-12-2026</td></tr></table></div>
+</section>
+</main>
+<script>
+// show only the role chosen on the login page
+try{const r=sessionStorage.getItem('role');if(r&&location.hash!=='#'+r)location.replace('#'+r)}catch(e){}
+</script>
+</body>
+</html>

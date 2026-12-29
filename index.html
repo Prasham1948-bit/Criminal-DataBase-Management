@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Log in - CrimeMatrix</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><b>CrimeMatrix</b></header>
+<main class="login">
+<h1>Log in</h1>
+<form id="login">
+<fieldset class="grid">
+<label class="wide">Username<input id="user" required></label>
+<label class="wide">Password<input type="password" required></label>
+<label class="wide">Role<select id="role" required><option value="">Select role</option><option value="admin">System Administrator</option><option value="police">Police Officer</option><option value="clerk">Court Clerk</option><option value="lawyer">Lawyer / Advocate</option><option value="prison">Prison Administrator</option><option value="records">Criminal Records Officer</option></select></label>
+<div class="wide"><button>Log in</button></div>
+</fieldset>
+</form>
+</main>
+<script>
+try{sessionStorage.removeItem('user')}catch(e){}
+document.getElementById('login').onsubmit=e=>{
+  e.preventDefault();
+  try{sessionStorage.setItem('user',document.getElementById('user').value)}catch(err){}
+  try{sessionStorage.setItem('role',document.getElementById('role').value)}catch(err){}
+  location.href='home.html#'+document.getElementById('role').value;
+};
+</script>
+</body>
+</html>
