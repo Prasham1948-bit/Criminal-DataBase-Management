@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Register FIR - CrimeMatrix</title>
+<link rel="stylesheet" href="style.css">
+<script>try{if(!sessionStorage.getItem('user'))location.replace('index.html')}catch(e){}</script>
+</head>
+<body>
+<header><b>CrimeMatrix</b><nav><a href="home.html">Home</a><a href="index.html">Log out</a></nav></header>
+<main>
+<h1 class="noprint">Register FIR</h1>
+<form id="f" autocomplete="off">
+<fieldset><legend>1. Registration</legend><div class="grid">
+<label>District<input id="district" type="text" value=""></label>
+<label>Police station<input id="ps" type="text" value=""></label>
+<label>FIR number<input id="no" type="text" value="DEMO-001"></label>
+<label>FIR date<input id="date" type="date" value="2026-12-22"></label>
+</div></fieldset>
+<fieldset><legend>2-4. Offence and information</legend><div class="grid">
+<label class="wide">Acts and sections, one per line: Act | Section | Read with<textarea id="acts"></textarea></label>
+<label>Suspected offences<input id="off" type="text" value=""></label>
+<label>Day of offence<input id="day" type="text" value=""></label>
+<label>Time period<input id="period" type="text" value=""></label>
+<label>From date<input id="from" type="date" value=""></label>
+<label>To date<input id="to" type="date" value=""></label>
+<label>Information received at PS<input id="recv" type="date" value=""></label>
+<label>General diary entry no.<input id="gd" type="text" value=""></label>
+<label>Diary date and time<input id="gdt" type="datetime-local" value=""></label>
+<label>Type of information<select id="type"><option value="">Select</option><option>Written</option><option>Oral</option></select></label>
+</div></fieldset>
+<fieldset><legend>5. Place of occurrence</legend><div class="grid">
+<label>Direction and distance from PS<input id="dist" type="text" value=""></label>
+<label>Beat no.<input id="beat" type="text" value=""></label>
+<label>Plot no. / building<input id="plot" type="text" value=""></label>
+<label>Area<input id="parea" type="text" value=""></label>
+<label>City<input id="city" type="text" value=""></label>
+<label>PIN<input id="pin" type="text" value=""></label>
+<label>State<input id="state" type="text" value=""></label>
+<label>District<input id="pdist" type="text" value=""></label>
+<label>If outside limits: police station<input id="ops" type="text" value=""></label>
+<label>That district<input id="odist" type="text" value=""></label>
+</div></fieldset>
+<fieldset><legend>6. Complainant</legend><div class="grid">
+<label>Name<input id="cname" type="text" value=""></label>
+<label>Father's / husband's name<input id="father" type="text" value=""></label>
+<label>Date / year of birth<input id="dob" type="text" value=""></label>
+<label>Nationality<input id="nat" type="text" value=""></label>
+<label>Passport no., date and place of issue<input id="pass" type="text" value=""></label>
+<label>Occupation<input id="occ" type="text" value=""></label>
+<label class="wide">Address<textarea id="caddr"></textarea></label>
+</div></fieldset>
+<fieldset><legend>7-11. Accused and property</legend><div class="grid">
+<label class="wide">Accused, one per line: Name | Address<textarea id="acc"></textarea></label>
+<label class="wide">Reason for delay in reporting<textarea id="delay"></textarea></label>
+<label class="wide">Stolen property, one per line: Item | Age | Value in INR<textarea id="prop"></textarea></label>
+<label>Inquest report / U.D. case no.<input id="ud" type="text" value=""></label>
+</div></fieldset>
+<fieldset><legend>12-15. Contents and action</legend><div class="grid">
+<label class="wide">First information contents<textarea id="content"></textarea></label>
+<label>Action taken<input id="action" type="text" value=""></label>
+<label>Investigating officer<input id="io" type="text" value=""></label>
+<label>IO rank<input id="rank" type="text" value=""></label>
+<label>IO number<input id="ionum" type="text" value=""></label>
+<label class="wide">Attached documents, one per line<textarea id="docs"></textarea></label>
+<label>Officer in charge<input id="oc" type="text" value=""></label>
+<label>Officer rank<input id="ocrank" type="text" value=""></label>
+<label>Dispatch to court<input id="disp" type="datetime-local" value=""></label>
+</div></fieldset>
+<button>Generate FIR and save as PDF</button>
+</form>
+<article id="sheet"></article>
+</main>
+<script src="fir.js"></script>
+</body>
+</html>
